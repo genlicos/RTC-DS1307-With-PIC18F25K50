@@ -48,13 +48,10 @@ Count=2
 [PLDS]
 Count=0
 [Useses]
-File0=Sprintf
-File1=Conversions
-File2=I2C
-File3=C_Type
-File4=Lcd_Constants
-File5=Lcd
-Count=6
+File0=I2C
+File1=Sprintf
+File2=Conversions
+Count=3
 [INTERRUPT_DEFS]
 VECTOR_MODE=0
 IVT_BASE=00000008

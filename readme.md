@@ -20,10 +20,10 @@ Este projeto implementa um relógio em tempo real (RTC) utilizando o chip DS1307
 
 ### Software
 - mikroC PRO for PIC v7.6 (edição, compilação e debug do código fonte)
-- Proteus v8.16 (para simulação)
+- Proteus 9.0 (para simulação; o `.pdsprj` foi criado no 8.16 e abre no 9.0)
 
 ### Hardware necessário:
-- PIC18F25K50
+- PIC18F25K50 com cristal de 16 MHz (48 MHz com PLL 3x)
 - RTC DS1307
 - Display LCD com módulo I2C
 - Cristal de 32.768kHz para o RTC
@@ -66,9 +66,9 @@ RTC-DS1307-With-PIC18F25K50/
 │   └── RTC_DS1307_With_PIC18F25K50.pdsprj
 ├── doc/
 │   ├── manual_mikroC-v101.pdf
-│   ├── datasheet_ds1307.dpf
+│   ├── datasheet_ds1307.pdf
 │   └── datasheet_pic18f25k50.pdf
-├── .gitignore.md
+├── .gitignore
 ├── license.md
 └── readme.md
 ```
@@ -93,16 +93,16 @@ git clone https://github.com/genlicos/RTC-DS1307-With-PIC18F25K50.git
 
 ## 📄 Configuração Inicial
 
-O código já vem com uma configuração inicial de data e hora que pode ser modificada alterando os valores no arquivo `src/RTC_DS1307_With_PIC18F25K50.c`:
+O código já vem com uma configuração inicial de data e hora que pode ser modificada alterando os valores no arquivo `src/main.c`:
 
 ```c
 time.hours = 14;      // Hora inicial (24h)
 time.minutes = 20;    // Minutos iniciais
 time.seconds = 2;     // Segundos iniciais
-time.weekday = 1;     // Dia da semana (1=Domingo,...,7=Sábado)
-time.day = 10;        // Dia do mês
+time.weekday = 5;     // Dia da semana (1=Domingo,...,7=Sábado)
+time.day = 19;        // Dia do mês
 time.month = 11;      // Mês
-time.year = 24;       // Ano
+time.year = 26;       // Ano
 ```
 
 ## ⚡ Características Técnicas
@@ -116,7 +116,7 @@ time.year = 24;       // Ano
 2. **Display LCD**
    - Interface I2C
    - 2 linhas x 16 caracteres
-   - Atualização: 1 segundo
+   - Atualização: 250 ms
 
 3. **RTC DS1307**
    - Precisão: ±2 segundos/dia de acordo com estudos
@@ -142,7 +142,7 @@ time.year = 24;       // Ano
 
 ## 📝 Licença
 
-Este projeto está sob a licença MIT - veja o arquivo [LICENSE](license) para detalhes
+Este projeto está sob a licença MIT - veja o arquivo [license.md](license.md) para detalhes
 
 ## ✒️ Autor
 
