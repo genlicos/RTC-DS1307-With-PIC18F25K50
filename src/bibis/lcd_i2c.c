@@ -42,7 +42,7 @@ void I2C_LCD_Cmd(char cmd) {
     I2C1_Is_Idle();                                                             // Aguarda barramento livre
     I2C1_Stop();                                                                // Encerra comunicação I2C
 
-    if(cmd == _LCD_CLEAR)                                                       // Se comando for limpar display
+    if(cmd == _LCD_CLEAR || cmd == _LCD_RETURN_HOME)                            // Clear/Home: 1,52 ms (HD44780 tab. 6)
         Delay_ms(2);                                                            // Aguarda processamento completo
 }
 
